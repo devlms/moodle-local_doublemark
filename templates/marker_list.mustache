@@ -33,32 +33,32 @@
 <div class="local-doublemark" data-region="marker-list">
     {{#hasrows}}
     <p class="local-doublemark-summary">{{summary}}</p>
-    <table class="table generaltable local-doublemark-table">
-        <thead>
-            <tr>
-                <th scope="col">{{#str}}student, local_doublemark{{/str}}</th>
-                <th scope="col">{{#str}}youare, local_doublemark{{/str}}</th>
-                <th scope="col" class="text-end">{{#str}}yourmarkshort, local_doublemark{{/str}}</th>
-                <th scope="col" class="text-end">{{#str}}othermark, local_doublemark{{/str}}</th>
-                <th scope="col">{{#str}}status, local_doublemark{{/str}}</th>
-                <th scope="col"><span class="local-doublemark-sr">{{#str}}actions, local_doublemark{{/str}}</span></th>
+    <table role="table" class="table generaltable local-doublemark-table">
+        <thead role="rowgroup">
+            <tr role="row">
+                <th scope="col" role="columnheader">{{#str}}student, local_doublemark{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}youare, local_doublemark{{/str}}</th>
+                <th scope="col" role="columnheader" class="local-doublemark-end">{{#str}}yourmarkshort, local_doublemark{{/str}}</th>
+                <th scope="col" role="columnheader" class="local-doublemark-end">{{#str}}othermark, local_doublemark{{/str}}</th>
+                <th scope="col" role="columnheader">{{#str}}status, local_doublemark{{/str}}</th>
+                <th scope="col" role="columnheader"><span class="local-doublemark-sr">{{#str}}actions, local_doublemark{{/str}}</span></th>
             </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
             {{#rows}}
-            <tr data-userid="{{userid}}">
-                <th scope="row" class="local-doublemark-student">
+            <tr role="row" data-userid="{{userid}}">
+                <th scope="row" role="rowheader" class="local-doublemark-student">
                     {{#picture}}<span aria-hidden="true">{{{picture}}}</span>{{/picture}}
                     <span>{{name}}</span>
                 </th>
-                <td>{{role}}</td>
-                <td class="text-end">{{#own}}<span class="local-doublemark-mark">{{own}}</span>{{/own}}</td>
-                <td class="text-end">
+                <td role="cell" data-label="{{#str}}youare, local_doublemark{{/str}}">{{role}}</td>
+                <td role="cell" data-label="{{#str}}yourmarkshort, local_doublemark{{/str}}" class="local-doublemark-end">{{#own}}<span class="local-doublemark-mark">{{own}}</span>{{/own}}</td>
+                <td role="cell" data-label="{{#str}}othermark, local_doublemark{{/str}}" class="local-doublemark-end">
                     {{#other}}<span class="local-doublemark-mark">{{other}}</span>{{/other}}
                     {{^other}}<span class="local-doublemark-pending">{{#str}}hiddenmark, local_doublemark{{/str}}</span>{{/other}}
                 </td>
-                <td><span class="{{badge}}">{{statuslabel}}</span></td>
-                <td class="text-end">
+                <td role="cell" data-label="{{#str}}status, local_doublemark{{/str}}"><span class="{{badge}}">{{statuslabel}}</span></td>
+                <td role="cell" class="local-doublemark-end">
                     {{^locked}}
                     {{#own}}<a href="{{markurl}}" class="btn btn-sm btn-outline-secondary">{{#str}}changemark, local_doublemark{{/str}}<span class="local-doublemark-sr"> {{name}}</span></a>{{/own}}
                     {{^own}}<a href="{{markurl}}" class="btn btn-sm btn-primary">{{#str}}markthis, local_doublemark{{/str}}<span class="local-doublemark-sr"> {{name}}</span></a>{{/own}}

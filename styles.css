@@ -19,7 +19,7 @@
 }
 
 .local-doublemark-pending {
-    color: #5b6269;
+    color: var(--bs-secondary-color, #5b6269);
     font-size: .875rem;
 }
 
@@ -81,7 +81,7 @@
 }
 
 .local-doublemark-stage.is-active {
-    outline: 2px solid #0f6cbf;
+    outline: 2px solid var(--bs-primary, #0f6cbf);
     outline-offset: 2px;
 }
 
@@ -112,8 +112,8 @@
     gap: .5rem 1.5rem;
     margin: .75rem 0 1.25rem;
     padding: .75rem 0;
-    border-top: 1px solid #dee2e6;
-    border-bottom: 1px solid #dee2e6;
+    border-top: 1px solid var(--bs-border-color, #dee2e6);
+    border-bottom: 1px solid var(--bs-border-color, #dee2e6);
 }
 
 .local-doublemark-next p {
@@ -201,21 +201,21 @@
 }
 
 .local-doublemark-select:focus {
-    border-color: #0f6cbf;
+    border-color: var(--bs-primary, #0f6cbf);
     outline: 0;
     box-shadow: 0 0 0 .2rem rgba(15, 108, 191, .35);
 }
 
 .local-doublemark-select:disabled {
     background-color: #e9ecef;
-    color: #5b6269;
+    color: var(--bs-secondary-color, #5b6269);
 }
 
 /* Share out. */
 .local-doublemark-shareout {
     margin-bottom: 1.25rem;
     padding: 1rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--bs-border-color, #dee2e6);
     border-radius: .5rem;
     background: #f8f9fa;
 }
@@ -255,7 +255,7 @@
 .local-doublemark-submission,
 .local-doublemark-side {
     padding: 1rem 1.25rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--bs-border-color, #dee2e6);
     border-radius: .5rem;
     background: #fff;
 }
@@ -267,7 +267,7 @@
 
 .local-doublemark-hint {
     padding: .75rem 1rem;
-    border-left: 4px solid #0f6cbf;
+    border-radius: .375rem;
     background: #e7f1fa;
 }
 
@@ -280,7 +280,7 @@
 
 .local-doublemark-card {
     padding: .75rem;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--bs-border-color, #dee2e6);
     border-radius: .5rem;
     background: #f8f9fa;
 }
@@ -290,11 +290,8 @@
 }
 
 .local-doublemark-card-title {
-    color: #5b6269;
-    font-size: .8rem;
-    font-weight: 700;
-    letter-spacing: .04em;
-    text-transform: uppercase;
+    color: var(--bs-secondary-color, #5b6269);
+    font-size: .875rem;
 }
 
 .local-doublemark-card-mark {
@@ -311,5 +308,78 @@
 @media (max-width: 991px) {
     .local-doublemark-workspace {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (min-width: 768px) {
+    .local-doublemark-table th.local-doublemark-end,
+    .local-doublemark-table td.local-doublemark-end {
+        text-align: right;
+    }
+}
+
+/* Phones: every row reads as a card, so no column or button is cut off. */
+@media (max-width: 767.98px) {
+    .local-doublemark-table,
+    .local-doublemark-table tbody,
+    .local-doublemark-table tr,
+    .local-doublemark-table tbody th,
+    .local-doublemark-table tbody td {
+        display: block;
+        width: 100%;
+    }
+
+    .local-doublemark-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .local-doublemark-table tbody tr {
+        padding: .75rem .5rem;
+        border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+    }
+
+    .local-doublemark-table tbody th,
+    .local-doublemark-table tbody td {
+        padding: .2rem 0;
+        border: 0;
+        background: none;
+        text-align: start;
+        white-space: normal;
+    }
+
+    .local-doublemark-table tbody td[data-label] {
+        display: grid;
+        grid-template-columns: 8.5rem minmax(0, 1fr);
+        gap: .75rem;
+        align-items: baseline;
+        justify-items: start;
+    }
+
+    .local-doublemark-table tbody td[data-label]::before {
+        content: attr(data-label);
+        color: var(--bs-secondary-color, #5b6269);
+        font-size: .875rem;
+        font-weight: 400;
+    }
+
+    .local-doublemark-table tbody td:empty {
+        display: none;
+    }
+
+    .local-doublemark-table tbody td .local-doublemark-mark,
+    .local-doublemark-table tbody td .badge {
+        justify-self: start;
+    }
+
+    .local-doublemark-table tbody td .local-doublemark-marker {
+        display: inline;
+    }
+
+    .local-doublemark-table tbody td .local-doublemark-select {
+        width: 100%;
     }
 }
