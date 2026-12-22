@@ -63,29 +63,29 @@
         <input type="hidden" name="sesskey" value="{{sesskey}}">
         <input type="hidden" name="action" value="allocate">
         <input type="hidden" name="tab" value="markers">
-        <table role="table" class="table generaltable local-doublemark-table">
-            <thead role="rowgroup">
-                <tr role="row">
-                    <th scope="col" role="columnheader">{{#str}}student, local_doublemark{{/str}}</th>
-                    <th scope="col" role="columnheader">{{#str}}firstmarker, local_doublemark{{/str}}</th>
-                    <th scope="col" role="columnheader">{{#str}}secondmarker, local_doublemark{{/str}}</th>
+        <table class="table generaltable local-doublemark-table">
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}}student, local_doublemark{{/str}}</th>
+                    <th scope="col">{{#str}}firstmarker, local_doublemark{{/str}}</th>
+                    <th scope="col">{{#str}}secondmarker, local_doublemark{{/str}}</th>
                 </tr>
             </thead>
-            <tbody role="rowgroup">
+            <tbody>
                 {{#rows}}
-                <tr role="row" data-userid="{{userid}}">
-                    <th scope="row" role="rowheader" class="local-doublemark-student">
+                <tr data-userid="{{userid}}">
+                    <th scope="row" class="local-doublemark-student">
                         {{#picture}}<span aria-hidden="true">{{{picture}}}</span>{{/picture}}
                         <span id="local-doublemark-student-{{userid}}">{{name}}</span>
                     </th>
-                    <td role="cell" data-label="{{#str}}firstmarker, local_doublemark{{/str}}">
+                    <td data-label="{{#str}}firstmarker, local_doublemark{{/str}}">
                         <select name="marker1[{{userid}}]" class="local-doublemark-select" {{#locked}}disabled{{/locked}}
                                 aria-label="{{label1}}">
                             <option value="0">{{#str}}choose, local_doublemark{{/str}}</option>
                             {{#options1}}<option value="{{id}}"{{#selected}} selected{{/selected}}>{{name}}</option>{{/options1}}
                         </select>
                     </td>
-                    <td role="cell" data-label="{{#str}}secondmarker, local_doublemark{{/str}}">
+                    <td data-label="{{#str}}secondmarker, local_doublemark{{/str}}">
                         <select name="marker2[{{userid}}]" class="local-doublemark-select" {{#locked}}disabled{{/locked}}
                                 aria-label="{{label2}}">
                             <option value="0">{{#str}}choose, local_doublemark{{/str}}</option>
